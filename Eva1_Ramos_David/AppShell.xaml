@@ -4,11 +4,18 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Eva1_Ramos_David"
-    Title="Eva1_Ramos_David">
+    Title="Venta de Carros">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Marcas (Maestro)"
+            ContentTemplate="{DataTemplate local:MaestroPage}"
+            Route="MaestroPage" />
+
+        <ShellContent
+            Title="Carros (Detalle)"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+    </TabBar>
 
 </Shell>

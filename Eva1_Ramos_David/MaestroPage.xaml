@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Eva1_Ramos_David.Models"
+             x:Class="Eva1_Ramos_David.MaestroPage"
+             Title="Marcas (Maestro)">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="10"
+                             MaximumWidthRequest="460"
+                             MinimumWidthRequest="300"
+                             HorizontalOptions="Center">
+
+            <Label Text="Venta de Carros - Marcas"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,8" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry"
+                   Keyboard="Numeric" />
+
+            <Label Text="Nombre de Marca" />
+            <Entry x:Name="NombreEntry" />
+
+            <Label Text="País" />
+            <Entry x:Name="PaisEntry" />
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10"
+                  Margin="0,8,0,0">
+
+                <Button x:Name="cmdCrear"
+                        Grid.Row="0" Grid.Column="0"
+                        Text="Crear Marca"
+                        Clicked="cmdCrear_Clicked" />
+
+                <Button x:Name="cmdLeer"
+                        Grid.Row="0" Grid.Column="1"
+                        Text="Leer Marcas y Carros"
+                        Clicked="cmdLeer_Clicked" />
+
+                <Button x:Name="cmdActualizar"
+                        Grid.Row="1" Grid.Column="0"
+                        Text="Actualizar Marca"
+                        Clicked="cmdActualizar_Clicked" />
+
+                <Button x:Name="cmdBorrar"
+                        Grid.Row="1" Grid.Column="1"
+                        Text="Borrar Marca"
+                        Clicked="cmdBorrar_Clicked" />
+            </Grid>
+
+            <Label Text="Marcas registradas (toca una para ver sus carros):"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,12,0,0" />
+
+            <CollectionView x:Name="ListaMarcas"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaMarcas_SelectionChanged"
+                            HeightRequest="160">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay marcas registradas todavía."
+                           HorizontalOptions="Center"
+                           Margin="0,10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Marca">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding Nombre}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="{Binding Id, StringFormat='Id: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Pais, StringFormat='País: {0}'}" FontSize="12" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Carros de la marca seleccionada (toca uno para editar):"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,10,0,0" />
+
+            <CollectionView x:Name="ListaCarros"
+                            SelectionMode="Single"
+                            SelectionChanged="ListaCarros_SelectionChanged"
+                            HeightRequest="180">
+                <CollectionView.EmptyView>
+                    <Label Text="No hay carros registrados para esta marca."
+                           HorizontalOptions="Center"
+                           Margin="0,10" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Carro">
+                        <VerticalStackLayout Padding="8" Spacing="2">
+                            <Label Text="{Binding Modelo}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="{Binding Id, StringFormat='Id: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Anio, StringFormat='Año: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Color, StringFormat='Color: {0}'}" FontSize="12" />
+                                <Label Text="{Binding Precio, StringFormat='Precio: {0:F2}'}" FontSize="12" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdNuevoCarro"
+                    Text="Nuevo Carro"
+                    HorizontalOptions="Center"
+                    Margin="0,10,0,0"
+                    Clicked="cmdNuevoCarro_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
